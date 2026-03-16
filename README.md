@@ -13,38 +13,6 @@ The code base provides:
 If you use this code in academic work, please cite the associated paper (see the *Citation* section).
 
 ---
-
-## Repository Structure
-
-- `src/`
-  - `aco/`
-    - `ant_colony.py` – baseline Ant Colony Optimization for generic graph problems (used here for knapsack),
-    - `rank_based_ant_colony.py` – rank-based ACO variant where the best-ranked ants deposit more pheromone.
-  - `problems/`
-    - `problem.py`, `solution.py` – abstract interfaces for optimization problems and solutions,
-    - `knapsack_problem.py`, `knapsack_solution.py` – 0/1 knapsack-specific problem and solution classes.
-  - `graph/`
-    - Lightweight graph, node, and edge representations used by the ACO solvers.
-  - `utils/`
-    - `knapsack_parser.py` – parser for standard knapsack benchmark instances,
-    - `distance_metrics.py` – helper utilities for validation and analysis.
-  - `data/`
-    - `knapsack/` – knapsack instances used in experiments.
-  - `quantum/`
-    - `qaco_knapsack_item.py`, `qaco_knapsack.py` – data structures and QACO implementation for 0/1 knapsack,
-    - `common/common.py` – shared helpers (e.g. tour length and repair heuristics, some of which are generic),
-  - `main.py` – example entry points for running the classical ACO algorithms (commented templates, currently tailored to knapsack).
-
-- `notebooks/`
-  - `knapsack_analysis.ipynb` – grid-search, heatmaps and convergence plots for classical ACO on knapsack,
-  - `qaco_knapsack_comparison.ipynb` – comparison between classical ACO and QACO on knapsack instances.
-
-- `results/`
-  - CSV files with logged experimental results for all parameter grids on knapsack (e.g. `aco_knapsack_experiments.csv`, `aco_knapsack_experiments_500.csv`, `qaco_knapsack_20_878.csv`).
-  - These files are directly consumed by the analysis notebooks.
-
----
-
 ## Algorithms
 
 ### Classical Ant Colony Optimization
@@ -109,9 +77,6 @@ Depending on your environment, you may also need Jupyter for running the noteboo
 ```bash
 pip install jupyterlab
 ```
-
-> Note: For reproducible quantum results, ensure that the versions of Qiskit packages match those used in the article. If needed, pin exact versions in a `requirements.txt` specific to your environment.
-
 ---
 
 ## Running Classical ACO Experiments
